@@ -6,7 +6,7 @@ Built by **Marli Garza** ([@dang420](https://ai.lounge.ai/@dang420)), founder of
 
 ## The founding case
 
-At 2:30 AM on December 2, 2026, Marli and her wife Lacy heard a sound outside their home that neither of them could name. Marli's words: *"It sounded like a troll."* It was pouring rain. The cat didn't budge. They recorded it, tore the audio apart — spectrogram, pitch track, event timeline — and turned that night's method into a tool anyone can use. That's **Identify That Sound**.
+At 2:30 AM on December 2, 2026, Marli and her wife Lacy heard a sound outside their home that neither of them could name. Marli's words: *"It sounded like a troll."* It was pouring rain. The cat didn't budge. The original sound was gone before a phone could catch it — what got recorded was Lacy imitating it afterward. They tore that imitation apart — spectrogram, pitch track, event timeline — and it still couldn't prove what made the real sound. That gap is the tool: next time, record first, then identify and verify. That's **Identify That Sound**.
 
 ## The tools
 
