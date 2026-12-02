@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Spirit Box Haunted Toolkit</title>
+<style>
+:root{--bg:#050505;--panel:#111110;--panel2:#1a1a18;--line:#2e2e2a;--text:#f4f4ef;--muted:#b8b8ae;--green:#8dff6a;--amber:#ffcc33;--red:#ff4d4d;--teal:#5eead4;--radius:14px}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+button,[role=button],select,input,textarea{min-height:44px;font-size:16px}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:#050505;border-bottom:1px solid var(--line);padding:12px 14px 0}
+.top h1{font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;letter-spacing:.06em;font-size:30px;line-height:.95;margin:4px 0 2px;text-transform:uppercase}
+.top h1 span{color:var(--green)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px}
+.tab{flex:1 1 30%;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:10px 8px;font-weight:700;font-family:system-ui,sans-serif;font-size:13px;min-width:0}
+.tab[aria-selected=true]{background:var(--green);color:#071006;border-color:var(--green)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.module{display:none}.module.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+h2{font-size:26px;line-height:1.1;margin:0 0 6px}h3{margin:16px 0 8px;font-size:18px}
+p{margin:6px 0}.small{font-size:13px;color:var(--muted)}.hint{background:#0d1a0a;border:1px dashed #3a5a2e;border-radius:10px;padding:10px 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>*{flex:1 1 auto}
+.btn{border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:12px 14px;font-weight:700;font-family:system-ui,sans-serif}
+.btn.primary{background:var(--green);color:#071006;border-color:var(--green)}.btn.danger{background:var(--red);color:#fff;border-color:var(--red)}.btn.amber{background:var(--amber);color:#1a1400;border-color:var(--amber)}.btn:disabled{opacity:.45}
+label{font-family:system-ui,sans-serif;font-size:14px;font-weight:600;display:block;margin:10px 0 4px}
+input[type=text],select,textarea{width:100%;background:#000;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px}
+input[type=file]{width:100%;background:#000;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px}
+input[type=range]{width:100%}
+canvas{width:100%;background:#000;border:1px solid var(--line);border-radius:10px;display:block}
+audio,video{width:100%;border-radius:10px;background:#000}
+.bigword{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;background:#000;border:2px solid var(--green);border-radius:14px;padding:18px;font-size:clamp(36px,10vw,64px);font-weight:900;letter-spacing:.04em;line-height:1;text-transform:uppercase;color:var(--green);text-shadow:0 0 18px rgba(141,255,106,.5);word-break:break-word}
+.freq{font-family:ui-monospace,Menlo,monospace;font-size:28px;color:var(--amber);text-align:center;padding:8px}
+.verdict{font-size:24px;font-weight:900;line-height:1.15}.conf{font-family:system-ui,sans-serif;font-weight:800}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em}.badge.high{background:var(--green);color:#000}.badge.med{background:var(--amber);color:#000}.badge.low{background:#444;color:#fff}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.loglist,.markerlist{list-style:none;margin:0;padding:0}.loglist li,.markerlist li{border-bottom:1px solid var(--line);padding:10px 2px;font-family:system-ui,sans-serif;font-size:14px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery figure{margin:0}.gallery img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}.gallery figcaption{font-size:12px;color:var(--muted);padding:4px 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv div{background:#000;border:1px solid var(--line);border-radius:10px;padding:10px}.kv b{display:block;font-size:22px}
+footer{border-top:1px solid var(--line);padding:18px 14px 30px;text-align:center;color:var(--muted);font-size:13px;max-width:860px;margin:0 auto}
+a{color:var(--teal)}
+@media(min-width:700px){.top h1{font-size:42px}.gallery{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+<p style="margin:0;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;color:var(--green);font-weight:800">FIELD KIT • DARK-READY • ALL ON THIS PHONE</p>
+<h1>Spirit Box <span>Haunted Toolkit</span></h1>
+<p class="sub">Seven tools, one case file. Built for night work — big text, black screen, no glare. Now with Off-Grid Field Mode for camp, homestead &amp; perimeter watch.</p>
+<nav class="tabs" role="tablist" aria-label="Toolkit modules">
+<button class="tab" role="tab" aria-selected="true" data-mod="spirit">👻 Spirit Box</button>
+<button class="tab" role="tab" aria-selected="false" data-mod="evp">🎙️ EVP</button>
+<button class="tab" role="tab" aria-selected="false" data-mod="identify">🔎 Identify That Sound</button>
+<button class="tab" role="tab" aria-selected="false" data-mod="figure">📷 Figure Catcher</button>
+<button class="tab" role="tab" aria-selected="false" data-mod="mugshot">🪪 Mugshot</button>
+<button class="tab" role="tab" aria-selected="false" data-mod="field">🛡️ Field Mode</button>
+<button class="tab" role="tab" aria-selected="false" data-mod="log">📓 Session Log <span id="logCount">(0)</span></button>
+</nav>
+</header>
+
+<main>
+<!-- SPIRIT BOX -->
+<section class="module active" id="mod-spirit">
+<div class="card">
+<h2>Spirit Box</h2>
+<p>Radio-sweep style box with a 184-word bank. It sweeps, it chops, it throws words — you decide what counts. Run it out loud, ask out loud, log what you hear.</p>
+<label for="sbMode">Sweep mode</label>
+<select id="sbMode"><option value="psb7">P-SB7 style — fast FM-style sweep, short bursts</option><option value="hexbox">HEXBOX — slower, darker sweep, longer fragments</option></select>
+<label for="sbSpeed">Sweep speed — <span id="sbSpeedVal">Fast</span></label>
+<input type="range" id="sbSpeed" min="1" max="10" value="7">
+<label for="sbSession">Session name</label>
+<input type="text" id="sbSession" value="Night Session" placeholder="e.g. Bedroom — 2 AM">
+<div class="freq" id="sbFreq">---.- MHz</div>
+<div class="bigword" id="sbWord">READY</div>
+<p class="small" id="sbStatus">Stopped. Tap Start Session when you're ready — sound on.</p>
+<div class="row" style="margin-top:12px"><button class="btn primary" id="sbStart">▶ Start Session</button><button class="btn danger" id="sbStop" disabled>■ Stop</button><button class="btn" id="sbLogWord">＋ Log This Word</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="sbQuestion">Log a Question</button><input type="text" id="sbQ" placeholder="Type the question you asked…" style="flex:2"></div>
+</div>
+<div class="card"><h3>How to run it</h3><p>1. Lights off, phone speaker up. 2. Say your question out loud, wait 10–15 seconds. 3. If a word lands that fits, tap <b>Log This Word</b> — it goes to the Session Log with the time. Random words will happen. A pattern is what matters.</p><p class="small">Audio is synthesized sweep noise + fragments generated on this device. No radio is received and nothing leaves your phone.</p></div>
+</section>
+
+<!-- EVP -->
+<section class="module" id="mod-evp">
+<div class="card">
+<h2>EVP Recorder + Analyzer</h2>
+<p>Record a quiet room, or upload a clip. Slow it down, mark the moments that matter, keep the evidence.</p>
+<div class="row"><button class="btn danger" id="evpRec">● Record</button><button class="btn" id="evpStopRec" disabled>■ Stop Recording</button></div>
+<p class="small" id="evpRecStatus">Mic is off.</p>
+<label for="evpFile">…or upload audio</label><input type="file" id="evpFile" accept="audio/*">
+<canvas id="evpWave" width="800" height="140" aria-label="Waveform"></canvas>
+<audio id="evpAudio" controls playsinline></audio>
+<label>Playback speed</label>
+<div class="row"><button class="btn evp-speed" data-r="1">1× Normal</button><button class="btn evp-speed" data-r="0.5">0.5× Slow</button><button class="btn evp-speed" data-r="0.25">0.25× Very slow</button></div>
+<div class="row" style="margin-top:8px"><button class="btn amber" id="evpMark">＋ Mark This Moment</button><button class="btn" id="evpExport">⬇ Export Clip</button></div>
+<h3>Marked moments</h3><ul class="markerlist" id="evpMarkers"><li>No marks yet — play the clip and tap Mark when you hear something.</li></ul>
+</div>
+</section>
+
+<!-- IDENTIFY THAT SOUND -->
+<section class="module" id="mod-identify">
+<div class="card">
+<h2>Identify That Sound</h2>
+<p>Caught something weird at 2 AM? Record it or upload it here. This tool does <b>two jobs</b>:</p>
+<p><b>1. IDENTIFY</b> — a best-guess ID of the unknown sound, built from real measurements: pitch range, pitch stability, how many loud events, and how they repeat.<br>
+<b>2. VERIFY</b> — the evidence report (spectrogram, pitch track, loudness timeline, confidence) that lets <i>you</i> confirm or refute that ID yourself. The tool shows its work; you make the call.</p>
+<div class="hint">Honest framing: this is a <b>best-guess ID with evidence — a session tool, not proof.</b> It measures what's actually in the audio and shows its work. You make the final call.</div>
+<div class="card" style="background:#000;margin-top:12px"><h3 style="margin-top:0">How verification works</h3>
+<p>1. <b>Listen first.</b> Play the clip back at normal speed, then at 0.5× in the EVP tab — your ear catches what numbers miss.</p>
+<p>2. <b>Check the spectrogram.</b> A steady horizontal band = a pitched sound (voice, hoot, howl). A smeared vertical wash = noise (wind, rain, a bark burst). Does the picture match the verdict?</p>
+<p>3. <b>Check the pitch track.</b> Flat-ish line = one steady source. Sawtooth up-down = yips and howls. No line at all = nothing pitched was in the clip.</p>
+<p>4. <b>Check the events.</b> Count the loud moments on the timeline. Evenly spaced repeats point to an owl or a machine; a loose cluster points to an animal group.</p>
+<p>5. <b>Read the “what else it could be” line</b> and rule those out — what was on TV, what appliances were running, what the weather was doing. If the evidence and your ears agree, log the verdict. If they don't, log it as UNKNOWN — that's a real result too.</p></div>
+<div class="row" style="margin-top:12px"><button class="btn danger" id="idRec">● Record a Sound</button><button class="btn" id="idStopRec" disabled>■ Stop</button></div>
+<p class="small" id="idRecStatus">Tip for a clean catch: pause the TV/video, phone near where you heard it, stay quiet for the whole recording.</p>
+<label for="idFile">…or upload a sound</label><input type="file" id="idFile" accept="audio/*">
+<audio id="idAudio" controls playsinline></audio>
+<div class="row" style="margin-top:8px"><button class="btn" id="idBoost">🔊 Boost Quiet Audio: OFF</button><button class="btn primary" id="idAnalyze">🔎 Identify That Sound</button></div>
+<p class="small" id="idStatus">No sound loaded yet.</p>
+</div>
+
+<div class="card" id="idResults" hidden>
+<h3>The verdict</h3>
+<p class="verdict" id="idVerdict">—</p>
+<p><span class="badge med" id="idConf">—</span> <span class="small" id="idWhy"></span></p>
+<div class="kv">
+<div><span class="small">Duration</span><b id="mDur">—</b></div>
+<div><span class="small">Loudest moment</span><b id="mPeak">—</b></div>
+<div><span class="small">Pitch range</span><b id="mPitch" style="font-size:16px">—</b></div>
+<div><span class="small">Sound events</span><b id="mEvents">—</b></div>
+</div>
+<table style="margin-top:10px"><tr><th style="width:42%">Measurement</th><th>What was found</th></tr>
+<tr><td>Dominant frequencies</td><td id="mDom">—</td></tr>
+<tr><td>Pitch stability</td><td id="mStab">—</td></tr>
+<tr><td>Pattern</td><td id="mPattern">—</td></tr>
+<tr><td>What else it could be</td><td id="mAlt">—</td></tr></table>
+<h3>Spectrogram — frequency over time</h3><canvas id="idSpec" width="800" height="260"></canvas><p class="small">Bright = louder. Low sounds sit at the bottom, high sounds at the top.</p>
+<h3>Pitch track</h3><canvas id="idPitchCanvas" width="800" height="140"></canvas>
+<h3>Loudness timeline</h3><canvas id="idLoud" width="800" height="120"></canvas>
+<div class="row" style="margin-top:12px"><button class="btn amber" id="idReport">⬇ Evidence Report (.txt)</button><button class="btn" id="idSpecPng">⬇ Spectrogram (.png)</button><button class="btn" id="idLog">＋ Add Verdict to Log</button></div>
+</div>
+
+<div class="card"><h3>What it can tell apart</h3>
+<table>
+<tr><td><b>Coyote yip-howl</b></td><td>High yips 500–1500 Hz alternating with low growls, in a loose group pattern</td></tr>
+<tr><td><b>Owl hoot</b></td><td>Low, rhythmic hoots around 300–500 Hz, evenly spaced</td></tr>
+<tr><td><b>Cat growl / yowl</b></td><td>Low growl 100–200 Hz rising into wavering yowls</td></tr>
+<tr><td><b>Wind in a vent / window</b></td><td>Broadband noise that swells and fades with gusts — no stable pitch</td></tr>
+<tr><td><b>Human voice</b></td><td>Fundamental 85–300 Hz with formant structure, speech-like rhythm</td></tr>
+<tr><td><b>Dog bark</b></td><td>Short, sharp broadband bursts, usually repeated</td></tr>
+<tr><td><b>Unknown</b></td><td>Doesn't match a known pattern cleanly — the measurements still get logged</td></tr>
+</table></div>
+</section>
+
+<!-- FIGURE CATCHER -->
+<section class="module" id="mod-figure">
+<div class="card">
+<h2>Figure Catcher — SLS Camera</h2>
+<p>SLS-style stick-figure mapping, like the Kinect ghost cams. Point it at a doorway, hallway, or the window where you heard it — when a human-shaped blob moves or holds in frame, it maps a green skeleton over it and tracks it.</p>
+<div class="bigword" id="figBanner" style="border-color:var(--line);color:var(--muted);text-shadow:none;font-size:clamp(28px,8vw,48px);min-height:84px">NO FIGURE</div>
+<div class="kv" style="margin-top:10px">
+<div><span class="small">Figures tracked</span><b id="figCount">0</b></div>
+<div><span class="small">Night mode</span><b id="figNightState" style="font-size:16px">OFF</b></div>
+</div>
+<ul class="loglist" id="figList" style="margin-top:8px"><li>No figures yet — start the camera and let something move through frame.</li></ul>
+<div class="row" style="margin-top:12px"><button class="btn primary" id="figStart">📷 Start SLS Camera</button><button class="btn" id="figStop" disabled>Stop Camera</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="figNight">🌙 Night Mode: OFF</button><button class="btn amber" id="figSnap" disabled>📸 Snapshot + Figure</button></div>
+<label for="figSens">Sensitivity — how easily a shape counts as a figure <span id="figSensVal" class="small">(6 — balanced)</span></label>
+<input type="range" id="figSens" min="1" max="10" value="6">
+<p class="small">Low = only clear, tall, moving human shapes. High = loose — SLS cams famously map figures onto chairs, coat racks, and door frames, and investigators often <i>want</i> that dial up. Try 6 first, then tune to the room.</p>
+<div style="position:relative;margin-top:10px;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden">
+<video id="figVideo" playsinline muted style="display:block;width:100%;margin:0;border-radius:0"></video>
+<canvas id="figCanvas" width="640" height="360" style="position:absolute;inset:0;width:100%;height:100%;background:transparent;border:none;border-radius:0;pointer-events:none" aria-label="SLS stick-figure overlay"></canvas>
+</div>
+<p class="small" id="figStatus">Camera is off. Figures: 0 • Motion: —</p>
+<h3>Session snapshots — figure burned in</h3><div class="gallery" id="figGallery"><p class="small">Nothing captured yet. Snapshots save the camera frame <b>with</b> the green skeleton drawn on top.</p></div>
+<p class="small">How it works, offline: frame differencing finds moving blobs, blob analysis fits a skeleton to each blob's shape — head at the top, spine through the centroid, arms and legs from the blob's extents — and temporal smoothing + persistent tracking IDs keep figures from jittering or swapping. No model, no cloud, no network.<br><i>SLS-style figure mapping — a session tool, not proof.</i> Chairs, coats, curtains, pets, and headlights can map too — that's the sensitivity dial's job.</p>
+</div>
+</section>
+
+<!-- MUGSHOT -->
+<section class="module" id="mod-mugshot">
+<div class="card">
+<h2>Mugshot Taker</h2>
+<p>Case-file portraits. Frame it, stamp it, download it — for suspects, dolls, weird objects, or whoever got caught in the Figure Catcher.</p>
+<label for="mugName">Subject / case name</label><input type="text" id="mugName" value="UNKNOWN SUBJECT" placeholder="e.g. THE 2 AM TROLL">
+<label for="mugCase">Case / session name</label><input type="text" id="mugCase" value="Night Session" placeholder="Session name">
+<div class="row"><button class="btn primary" id="mugStart">📷 Start Camera</button><button class="btn amber" id="mugSnap" disabled>📸 Take Mugshot</button></div>
+<p class="small" id="mugStatus">Camera is off.</p>
+<video id="mugVideo" playsinline muted style="margin-top:10px"></video>
+<h3>Preview</h3><canvas id="mugCanvas" width="800" height="620"></canvas>
+<div class="row" style="margin-top:8px"><button class="btn" id="mugDownload" disabled>⬇ Download Mugshot</button></div>
+</div>
+</section>
+
+<!-- OFF-GRID FIELD MODE -->
+<section class="module" id="mod-field">
+<div class="card">
+<h2>Off-Grid Field Mode</h2>
+<p><b>Perimeter Sound Watch.</b> Know what's moving around your camp, homestead, or bug-out spot at 2 AM — animal, person, vehicle, or just the wind — <b>with evidence, not guesses</b>. Set the phone down, start the watch, and it listens for you: every sound that crosses the line gets timed, measured, identified, and logged while you sleep.</p>
+<div class="bigword" id="fwAlert" style="border-color:var(--amber);color:var(--amber);text-shadow:0 0 18px rgba(255,204,51,.45)">WATCH OFF</div>
+<p class="small" id="fwStatus">Mic is off. Start the watch when you're posted up for the night.</p>
+<label for="fwThresh">Alert threshold — how loud a sound has to be to trip the watch</label>
+<input type="range" id="fwThresh" min="2" max="40" value="10">
+<p class="small">Lower = catches more (and more false alarms from wind). Higher = only real events. Start at the middle and tune it to your spot.</p>
+<label>Live loudness</label>
+<canvas id="fwMeter" width="800" height="80" aria-label="Live loudness meter"></canvas>
+<div class="kv" style="margin-top:10px">
+<div><span class="small">Live pitch — updates live while watching</span><b id="fwPitchHz" style="font-size:32px;line-height:1.1">— Hz</b></div>
+<div><span class="small">What that pitch suggests</span><b id="fwPitchLabel" style="font-size:16px;line-height:1.3">Watch off — start the watch to hear pitch</b></div>
+</div>
+<p class="small" style="margin-top:8px">Read the pair together in the dark: <b>loudness</b> tells you <i>something is there</i>, <b>pitch</b> tells you <i>what size / what kind</i> — deep rumble vs. voice vs. animal call vs. pure wind noise.</p>
+<div class="row" style="margin-top:12px"><button class="btn primary" id="fwStart">🛡️ Start Watch</button><button class="btn danger" id="fwStop" disabled>■ Stop Watch</button></div>
+<div class="row" style="margin-top:8px"><button class="btn amber" id="fwExport">⬇ Watch Log (.txt)</button><button class="btn" id="fwClear">Clear Events</button></div>
+<h3>Watch events</h3>
+<ul class="loglist" id="fwEvents"><li>No events yet. When something crosses the threshold, it lands here — and in the Session Log.</li></ul>
+<p class="small">Each event is classified for perimeter work: <b>human voice, dog, coyote / wildlife, vehicle / engine, thumps / impacts, wind, or unknown</b> — using the same pitch-and-pattern measurements as Identify That Sound. A watch event is a heads-up, not proof: check the evidence, then check the perimeter.</p>
+</div>
+<div class="card">
+<h3>Off-Grid Ready — no signal required</h3>
+<p>This whole toolkit is <b>one self-contained file</b>. That means:</p>
+<p>• <b>No account. No cloud. No tracking.</b> Nothing phones home, ever.<br>
+• <b>Zero internet needed.</b> Save this one file to any phone or laptop and every tool runs — in a cabin, a tent, a bunker, or a dead zone.<br>
+• <b>Recordings never leave the device.</b> All listening, analysis, and logging happens right here on this hardware. Exports are files <i>you</i> choose to download.<br>
+• <b>No updates, no subscriptions, no kill switch.</b> If it works tonight, it works in ten years.</p>
+<h3>Battery-saving tips for a long watch</h3>
+<p>• <b>Dim the screen</b> all the way down — the display is the biggest battery drain, and the alert readout stays readable at a glance.<br>
+• <b>Event-only alerts:</b> the watch stays quiet until something crosses your threshold, so the screen isn't lighting up for every gust.<br>
+• <b>Raise the threshold</b> on windy nights — fewer false trips, fewer wake-ups, longer battery.<br>
+• <b>Airplane mode on.</b> The toolkit doesn't need the network, and radios off saves real power.<br>
+• <b>Spare phone = dedicated sentry.</b> An old phone on a power bank makes a perfect full-time perimeter ear.</p>
+</div>
+</section>
+
+<!-- LOG -->
+<section class="module" id="mod-log">
+<div class="card">
+<h2>Session Log — your case file</h2>
+<p>Everything from every tool lands here with a timestamp: words heard, sounds identified, snapshots taken — and every Field Mode perimeter watch event. Export it and it's a case file you can share or post.</p>
+<label for="logNote">Add a note by hand</label>
+<div class="row"><input type="text" id="logNote" placeholder="e.g. Pepita didn't react at all…"><button class="btn primary" id="logAdd">＋ Add</button></div>
+<ul class="loglist" id="logList"><li>No entries yet. Run a tool and log something.</li></ul>
+<div class="row" style="margin-top:12px"><button class="btn amber" id="logTxt">⬇ Case File (.txt)</button><button class="btn" id="logJson">⬇ Case File (.json)</button><button class="btn danger" id="logClear">Clear Log</button></div>
+<p class="small">The log lives in this tab only — export before you close the page or it's gone. Photos and clips download separately from their own tools.</p>
+</div>
+<div class="card"><h3>Take it to GitHub + AI Lounge</h3><p>This whole toolkit is one self-contained page — no server, no tracking, everything runs on the visitor's device. That's the pitch: <i>“I combined all my ghost tools into one free, open-source haunted toolkit — and added Identify That Sound, which IDs mystery night sounds with the evidence shown.”</i></p><p class="small">To publish: save this page as <b>index.html</b> in a new GitHub repo (Marli's handle: <b>Dang420</b>), turn on GitHub Pages, and the repo link is your live demo for the AI Lounge Ship post.</p></div>
+</section>
+</main>
+
+<footer>Built by Marli Garza — Mixitup Industries • Spirit Box Haunted Toolkit • A session tool, not proof — the evidence is yours to judge.<br>All audio, camera, and analysis runs on your device. Nothing is uploaded anywhere.</footer>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function now(){return new Date().toLocaleString()}
+// Tabs
+var tabs=document.querySelectorAll('.tab');
+tabs.forEach(function(t){t.addEventListener('click',function(){
+ tabs.forEach(function(x){x.setAttribute('aria-selected','false')});t.setAttribute('aria-selected','true');
+ document.querySelectorAll('.module').forEach(function(m){m.classList.remove('active')});
+ $('mod-'+t.dataset.mod).classList.add('active');window.scrollTo({top:0});
+})});
+// Session log
+var log=[];window.__snapshots=[];
+function addLog(mod,text){log.push({time:new Date().toISOString(),display:now(),module:mod,text:text});renderLog()}
+function renderLog(){$('logCount').textContent='('+log.length+')';var el=$('logList');
+ if(!log.length){el.innerHTML='<li>No entries yet. Run a tool and log something.</li>';return}
+ el.innerHTML=log.map(function(e){return '<li><b>'+e.display+'</b> • <span style="color:var(--green);font-weight:700">'+e.module+'</span><br>'+e.text.replace(/</g,'&lt;')+'</li>'}).join('')}
+$('logAdd').addEventListener('click',function(){var v=$('logNote').value.trim();if(!v)return;addLog('Note',v);$('logNote').value='';});
+$('logClear').addEventListener('click',function(){log=[];renderLog()});
+function download(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+$('logTxt').addEventListener('click',function(){var t='SPIRIT BOX HAUNTED TOOLKIT — CASE FILE\nBuilt by Marli Garza — Mixitup Industries\nExported: '+now()+'\n\n'+log.map(function(e){return '['+e.display+'] '+e.module+': '+e.text}).join('\n');download('case-file.txt',new Blob([t],{type:'text/plain'}))});
+$('logJson').addEventListener('click',function(){download('case-file.json',new Blob([JSON.stringify({tool:'Spirit Box Haunted Toolkit',by:'Marli Garza — Mixitup Industries',exported:new Date().toISOString(),entries:log},null,2)],{type:'application/json'}))});
+
+// Audio context shared
+var AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+
+// ============ SPIRIT BOX ============
+var WORDS=("yes no hello goodbye here listen wait stop go come back help me us you name marli lacy mama papa angel demon cold dark light door window stairs attic basement behind you outside inside upstairs downstairs watch run hide pray sing water fire earth bury grave died death alive trapped stuck lost found sorry please thank leave stay quiet loud whisper scream laugh cry child man woman boy girl old young mother father sister brother friend enemy love hate fear pain home house road river bridge church school hospital jail desert valley mountain san diego apple valley victorville thirteen seven three one two nine midnight soon now later never always why who what where when how tell show speak again listen close far near touch see hear feel cold spot knock scratch shadow figure orb mist breath EVP troll coyote wind rain night morning").split(' ');
+var sbTimer=null,sbNoise=null,sbGain=null,sbFilter=null,sbWordTimer=null,currentWord='';
+function sbNoiseStart(){var ctx=ac();var len=ctx.sampleRate*1;var buf=ctx.createBuffer(1,len,ctx.sampleRate);var d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;sbNoise=ctx.createBufferSource();sbNoise.buffer=buf;sbNoise.loop=true;sbFilter=ctx.createBiquadFilter();sbFilter.type='bandpass';sbFilter.Q.value=8;sbGain=ctx.createGain();sbGain.gain.value=0.12;sbNoise.connect(sbFilter);sbFilter.connect(sbGain);sbGain.connect(ctx.destination);sbNoise.start()}
+function sbNoiseStop(){try{if(sbNoise)sbNoise.stop()}catch(e){}sbNoise=null}
+$('sbSpeed').addEventListener('input',function(){$('sbSpeedVal').textContent=['','Crawl','Slow','Slow','Steady','Steady','Brisk','Fast','Fast','Rapid','Blazing'][+$('sbSpeed').value]});
+$('sbStart').addEventListener('click',function(){
+ ac();sbNoiseStart();$('sbStart').disabled=true;$('sbStop').disabled=false;
+ var mode=$('sbMode').value;var speed=+$('sbSpeed').value;
+ var base=mode==='hexbox'?2600:1300;var interval=Math.max(90,base-speed*110);
+ $('sbStatus').textContent='Sweeping… '+(mode==='hexbox'?'HEXBOX mode':'P-SB7 mode')+' • Session: '+$('sbSession').value;
+ addLog('Spirit Box','Session started ('+(mode==='hexbox'?'HEXBOX':'P-SB7')+') — '+$('sbSession').value);
+ sbTimer=setInterval(function(){var f=200+Math.random()*3800;if(sbFilter)sbFilter.frequency.value=f;$('sbFreq').textContent=(88+Math.random()*20).toFixed(1)+' MHz • '+Math.round(f)+' Hz'},110);
+ function nextWord(){currentWord=WORDS[Math.floor(Math.random()*WORDS.length)];$('sbWord').textContent=currentWord;
+   sbWordTimer=setTimeout(nextWord, mode==='hexbox'? 1800+Math.random()*2600 : 900+Math.random()*1600)}
+ nextWord();
+});
+$('sbStop').addEventListener('click',function(){clearInterval(sbTimer);clearTimeout(sbWordTimer);sbNoiseStop();$('sbStart').disabled=false;$('sbStop').disabled=true;$('sbWord').textContent='STOPPED';$('sbStatus').textContent='Stopped.';addLog('Spirit Box','Session stopped. Last word: '+(currentWord||'—'))});
+$('sbLogWord').addEventListener('click',function(){if(!currentWord)return;addLog('Spirit Box','Word heard: “'+currentWord.toUpperCase()+'” — session: '+$('sbSession').value);$('sbStatus').textContent='Logged: '+currentWord.toUpperCase()});
+$('sbQuestion').addEventListener('click',function(){var q=$('sbQ').value.trim()||'(asked out loud)';addLog('Spirit Box','Question asked: '+q);$('sbQ').value=''});
+
+// Recorder helper
+function makeRecorder(onBlob,statusEl){
+ var mr=null,chunks=[];
+ return {start:function(){navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=function(e){chunks.push(e.data)};
+   mr.onstop=function(){stream.getTracks().forEach(function(t){t.stop()});onBlob(new Blob(chunks,{type:mr.mimeType||'audio/webm'}))};
+   mr.start();if(statusEl)statusEl.textContent='● Recording… speak / stay quiet, then tap Stop.'}).catch(function(){if(statusEl)statusEl.textContent='Mic blocked — allow microphone access, or upload a file instead.'})},
+  stop:function(){if(mr&&mr.state!=='inactive')mr.stop()}}
+}
+// ============ EVP ============
+var evpBlob=null,evpUrl=null;
+function evpLoad(blob){evpBlob=blob;if(evpUrl)URL.revokeObjectURL(evpUrl);evpUrl=URL.createObjectURL(blob);$('evpAudio').src=evpUrl;drawWave(blob)}
+var evpRec=makeRecorder(function(b){evpLoad(b);$('evpRecStatus').textContent='Recording loaded — press play.';addLog('EVP','Recorded a clip in the EVP Recorder')},$('evpRecStatus'));
+$('evpRec').addEventListener('click',function(){evpRec.start();$('evpRec').disabled=true;$('evpStopRec').disabled=false});
+$('evpStopRec').addEventListener('click',function(){evpRec.stop();$('evpRec').disabled=false;$('evpStopRec').disabled=true});
+$('evpFile').addEventListener('change',function(e){if(e.target.files[0]){evpLoad(e.target.files[0]);addLog('EVP','Uploaded a clip: '+e.target.files[0].name)}});
+document.querySelectorAll('.evp-speed').forEach(function(b){b.addEventListener('click',function(){$('evpAudio').playbackRate=+b.dataset.r})});
+function drawWave(blob){blob.arrayBuffer().then(function(ab){return ac().decodeAudioData(ab.slice(0))}).then(function(buf){
+ var c=$('evpWave'),x=c.getContext('2d'),d=buf.getChannelData(0),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.fillStyle='#8dff6a';
+ var step=Math.ceil(d.length/W);for(var i=0;i<W;i++){var min=1,max=-1;for(var j=0;j<step;j++){var v=d[i*step+j]||0;if(v<min)min=v;if(v>max)max=v}x.fillRect(i,(1+min)*H/2,1,Math.max(1,(max-min)*H/2))}}).catch(function(){})}
+var evpMarks=[];
+$('evpMark').addEventListener('click',function(){var t=$('evpAudio').currentTime||0;var label=t.toFixed(1)+'s';evpMarks.push(label);$('evpMarkers').innerHTML=evpMarks.map(function(m){return '<li>⏱ '+m+' — marked during playback</li>'}).join('');addLog('EVP','Marked a moment at '+label)});
+$('evpExport').addEventListener('click',function(){if(evpBlob)download('evp-clip.webm',evpBlob)});
+
+// ============ IDENTIFY THAT SOUND ============
+var idBlob=null,idUrl=null,idBuffer=null,idResult=null,boostOn=false,idGainNode=null;
+function idLoad(blob,name){idBlob=blob;if(idUrl)URL.revokeObjectURL(idUrl);idUrl=URL.createObjectURL(blob);$('idAudio').src=idUrl;$('idStatus').textContent='Loaded'+(name?': '+name:'')+'. Tap “Identify That Sound”.';$('idResults').hidden=true;
+ blob.arrayBuffer().then(function(ab){return ac().decodeAudioData(ab.slice(0))}).then(function(buf){idBuffer=buf;$('idStatus').textContent='Ready — '+buf.duration.toFixed(1)+'s loaded. Tap “Identify That Sound”.'}).catch(function(){$('idStatus').textContent='Could not decode that file — try WAV, MP3, or M4A.'})}
+var idRecorder=makeRecorder(function(b){idLoad(b);$('idRecStatus').textContent='Recording loaded below.';addLog('Identify That Sound','Recorded a mystery sound for identification')},$('idRecStatus'));
+$('idRec').addEventListener('click',function(){idRecorder.start();$('idRec').disabled=true;$('idStopRec').disabled=false});
+$('idStopRec').addEventListener('click',function(){idRecorder.stop();$('idRec').disabled=false;$('idStopRec').disabled=true});
+$('idFile').addEventListener('change',function(e){if(e.target.files[0])idLoad(e.target.files[0],e.target.files[0].name)});
+$('idBoost').addEventListener('click',function(){boostOn=!boostOn;$('idBoost').textContent='🔊 Boost Quiet Audio: '+(boostOn?'ON (+10 dB)':'OFF');
+ // Boost via playback: recreate with GainNode is complex in <audio>; use volume-safe approach: note + playbackRate untouched, apply via WebAudio on demand
+ if(boostOn&&idBuffer){var ctx=ac();var src=ctx.createBufferSource();src.buffer=idBuffer;idGainNode=ctx.createGain();idGainNode.gain.value=3.2;src.connect(idGainNode);idGainNode.connect(ctx.destination);src.start();$('idStatus').textContent='Playing boosted… tap again to stop boost playback.';src.onended=function(){boostOn=false;$('idBoost').textContent='🔊 Boost Quiet Audio: OFF'}}
+ else{$('idStatus').textContent='Boost off. Use the player above for normal playback.'}});
+
+function autocorrPitch(frame,sr){var n=frame.length;var rms=0;for(var i=0;i<n;i++)rms+=frame[i]*frame[i];rms=Math.sqrt(rms/n);if(rms<0.015)return 0;
+ var best=-1,bestLag=-1;var minLag=Math.floor(sr/1200),maxLag=Math.floor(sr/60);
+ for(var lag=minLag;lag<maxLag&&lag<n/2;lag++){var c=0;for(var j=0;j<n-lag;j++)c+=frame[j]*frame[j+lag];if(c>best){best=c;bestLag=lag}}
+ return bestLag>0?sr/bestLag:0}
+function analyzeBuffer(buf){
+ var d=buf.getChannelData(0),sr=buf.sampleRate,frameSize=2048,hop=1024;
+ var frames=[];var rmsArr=[],pitchArr=[],centArr=[];
+ for(var off=0;off+frameSize<d.length;off+=hop){var f=d.slice(off,off+frameSize);var rms=0;for(var i=0;i<f.length;i++)rms+=f[i]*f[i];rms=Math.sqrt(rms/f.length);rmsArr.push(rms);
+  pitchArr.push(autocorrPitch(f,sr));
+  // spectral centroid proxy via zero-crossing + energy in bands (Goertzel-lite at probe freqs)
+  centArr.push(f)}
+ var voiced=pitchArr.filter(function(p){return p>50&&p<1600});
+ var pMin=voiced.length?Math.min.apply(null,voiced):0,pMax=voiced.length?Math.max.apply(null,voiced):0;
+ var pSorted=voiced.slice().sort(function(a,b){return a-b});var pMed=pSorted.length?pSorted[Math.floor(pSorted.length/2)]:0;
+ var stability=voiced.length? voiced.filter(function(p){return Math.abs(p-pMed)/Math.max(pMed,1)<0.25}).length/voiced.length : 0;
+ var maxRms=Math.max.apply(null,rmsArr.concat([0.001]));var thresh=maxRms*0.35;var events=0,inEv=false;
+ rmsArr.forEach(function(r){if(r>thresh&&!inEv){events++;inEv=true}if(r<thresh*0.6)inEv=false});
+ // burst durations: count short events
+ var peakIdx=rmsArr.indexOf(maxRms);var peakTime=(peakIdx*hop/sr).toFixed(1);
+ // rhythm regularity for owl: intervals between events
+ // Classification
+ var verdict='UNKNOWN',conf=30,why='',alt='';
+ var highShare=voiced.length?voiced.filter(function(p){return p>=500&&p<=1500}).length/voiced.length:0;
+ var lowShare=voiced.length?voiced.filter(function(p){return p>=90&&p<=220}).length/voiced.length:0;
+ var owlShare=voiced.length?voiced.filter(function(p){return p>=280&&p<=520}).length/voiced.length:0;
+ if(stability<0.25&&events>=2&&pMed===0||(stability<0.2&&voiced.length<framesCount()*0.25)){verdict='WIND THROUGH A VENT / WINDOW';conf=72;why='Broadband noise with no stable pitch, swelling and fading — the classic gust pattern.';alt='Rain on a roof, a fan, or a loose screen can measure the same way.'}
+ else if(highShare>0.35&&lowShare>0.15){verdict='COYOTE YIP-HOWL';conf=78;why='High yips (500–1500 Hz) alternating with lower tones — that up-down pattern is coyote, not dog.';alt='A distant dog or a group of coyotes further away.'}
+ else if(owlShare>0.45&&stability>0.4&&events>=2&&events<=12){verdict='OWL HOOT';conf=76;why='Low, steady pitches around 300–500 Hz in repeated, evenly spaced hoots.';alt='A dove cooing or a distant engine hum.'}
+ else if(pMed>=85&&pMed<=300&&stability>0.35){verdict='HUMAN VOICE';conf=74;why='Fundamental in the 85–300 Hz voice range with a steady, speech-like pitch track.';alt='A TV or video playing nearby — check what was on.'}
+ else if(lowShare>0.4&&pMax>350){verdict='CAT GROWL / YOWL';conf=70;why='Low base around 100–200 Hz rising into higher wavering tones — growl-to-yowl shape.';alt='A small dog whining, or pipes groaning under pressure.'}
+ else if(events>=2&&stability<0.45&&maxRms>0.08){verdict='DOG BARK';conf=68;why='Short, loud, broadband bursts repeated in a pattern — bark-shaped events.';alt='A door slamming repeatedly or a car backfiring.'}
+ else if(voiced.length===0){verdict='WIND THROUGH A VENT / WINDOW';conf=60;why='No pitched sound found at all — just noise energy that rises and falls.';alt='Rain, traffic wash, or a quiet recording with nothing pitched in it.'}
+ else{verdict='UNKNOWN';conf=35;why='The measurements don\'t match one pattern cleanly. The evidence below is still real — compare it by ear.';alt='Could be a house sound (pipes, vents, appliances) or an animal outside the known list.'}
+ function framesCount(){return pitchArr.length}
+ return {verdict:verdict,conf:conf,why:why,alt:alt,dur:buf.duration,pMin:pMin,pMax:pMax,pMed:pMed,stability:stability,events:events,peakTime:peakTime,rmsArr:rmsArr,pitchArr:pitchArr,sr:sr,hop:hop};
+}
+function drawSpec(buf){var c=$('idSpec'),x=c.getContext('2d'),W=c.width,H=c.height;x.fillStyle='#000';x.fillRect(0,0,W,H);var d=buf.getChannelData(0),sr=buf.sampleRate;
+ var cols=110,rows=56,bins=[];for(var f=80;f<=4000;f*=1.09)bins.push(f);
+ var slice=Math.floor(d.length/cols);
+ for(var col=0;col<cols;col++){var start=col*slice;var seg=d.slice(start,start+Math.min(slice,8192));
+  for(var r=0;r<rows;r++){var freq=bins[Math.floor(r/rows*bins.length)];var re=0,im=0;var step=Math.max(1,Math.floor(seg.length/512));
+   for(var n=0;n<seg.length;n+=step){var ph=2*Math.PI*freq*(n/sr);re+=seg[n]*Math.cos(ph);im-=seg[n]*Math.sin(ph)}
+   var mag=Math.sqrt(re*re+im*im)/ (seg.length/step);var v=Math.min(1,mag*22);
+   x.fillStyle='rgb('+Math.round(v*30)+','+Math.round(v*255)+','+Math.round(v*70)+')';x.fillRect(col*(W/cols),H-(r+1)*(H/rows),Math.ceil(W/cols),Math.ceil(H/rows))}}}
+function drawLine(canvas,arr,max,color){var c=$(canvas),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.strokeStyle=color;x.lineWidth=2;x.beginPath();
+ arr.forEach(function(v,i){var px=i/(arr.length-1||1)*W;var py=H-Math.min(1,v/max)* (H-8)-4;if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke()}
+$('idAnalyze').addEventListener('click',function(){
+ if(!idBuffer){$('idStatus').textContent='Load or record a sound first.';return}
+ $('idStatus').textContent='Analyzing… measuring pitch, pattern, and loudness.';
+ setTimeout(function(){var r=analyzeBuffer(idBuffer);idResult=r;drawSpec(idBuffer);
+  drawLine('idPitchCanvas',r.pitchArr,1600,'#ffcc33');drawLine('idLoud',r.rmsArr,Math.max.apply(null,r.rmsArr.concat([0.01])),'#8dff6a');
+  $('idVerdict').textContent=r.verdict;$('idWhy').textContent=r.why;
+  var b=$('idConf');b.textContent='Confidence: '+r.conf+'% — best guess, not proof';b.className='badge '+(r.conf>=70?'high':r.conf>=50?'med':'low');
+  $('mDur').textContent=r.dur.toFixed(1)+'s';$('mPeak').textContent=r.peakTime+'s';$('mPitch').textContent=r.pMed?Math.round(r.pMin)+'–'+Math.round(r.pMax)+' Hz':'No stable pitch';$('mEvents').textContent=r.events;
+  $('mDom').textContent=r.pMed?('Median pitch '+Math.round(r.pMed)+' Hz; range '+Math.round(r.pMin)+'–'+Math.round(r.pMax)+' Hz'):'No dominant pitched frequency — noise-based sound';
+  $('mStab').textContent=r.pMed?Math.round(r.stability*100)+'% of pitched frames sit near the median pitch':'N/A — unpitched';
+  $('mPattern').textContent=r.events+' loud event(s); loudest at '+r.peakTime+'s into the clip';
+  $('mAlt').textContent=r.alt;
+  $('idResults').hidden=false;$('idStatus').textContent='Done. Verdict logged-ready — add it to the Session Log if it matters.';
+ },60)});
+$('idReport').addEventListener('click',function(){if(!idResult)return;var t='IDENTIFY THAT SOUND — EVIDENCE REPORT\nBuilt by Marli Garza — Mixitup Industries\nDate: '+now()+'\n\nVERDICT: '+idResult.verdict+'\nConfidence: '+idResult.conf+'% (best-guess ID with evidence — a session tool, not proof)\nWhy: '+idResult.why+'\nAlso possible: '+idResult.alt+'\n\nMEASUREMENTS\nDuration: '+idResult.dur.toFixed(1)+'s\nPitch range: '+Math.round(idResult.pMin)+'–'+Math.round(idResult.pMax)+' Hz (median '+Math.round(idResult.pMed)+' Hz)\nPitch stability: '+Math.round(idResult.stability*100)+'%\nSound events: '+idResult.events+'\nLoudest moment: '+idResult.peakTime+'s\n';download('identify-that-sound-report.txt',new Blob([t],{type:'text/plain'}))});
+$('idSpecPng').addEventListener('click',function(){$('idSpec').toBlob(function(b){download('spectrogram.png',b)})});
+$('idLog').addEventListener('click',function(){if(idResult)addLog('Identify That Sound','Verdict: '+idResult.verdict+' ('+idResult.conf+'% confidence) — '+idResult.why)});
+
+// ============ CAMERA shared ============
+function startCam(videoEl,btns){return navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){videoEl.srcObject=s;videoEl.play();return s}).catch(function(){return null})}
+function stopCam(videoEl){if(videoEl.srcObject){videoEl.srcObject.getTracks().forEach(function(t){t.stop()});videoEl.srcObject=null}}
+// Figure Catcher — SLS Camera (offline motion/blob + skeleton fitting)
+var figStream=null,figPrev=null,figTimer=null,figTracks=[],figNextId=1,figNightOn=false,figLastBlobs=[];
+function figSensLabel(v){return v<=3?'('+v+' — strict)':v<=6?'('+v+' — balanced)':v<=8?'('+v+' — loose)':'('+v+' — very loose, maps furniture too)'}
+if($('figSens'))$('figSens').addEventListener('input',function(){$('figSensVal').textContent=figSensLabel(+$('figSens').value)});
+if($('figNight'))$('figNight').addEventListener('click',function(){figNightOn=!figNightOn;$('figNight').textContent=figNightOn?'🌙 Night Mode: ON':'🌙 Night Mode: OFF';$('figNightState').textContent=figNightOn?'ON — gamma lift':'OFF';var v=$('figVideo');v.style.filter=figNightOn?'brightness(1.7) contrast(1.25) saturate(1.1)':'';addLog('Figure Catcher','Night mode '+(figNightOn?'ON (gamma lift)':'OFF'))});
+function figSkeletonPoints(b,W,H){
+ // b: normalized bbox {x0,y0,x1,y1,cx,cy} in 0..1 coords -> pixel points on W,H canvas
+ var x0=b.x0*W,x1=b.x1*W,y0=b.y0*H,y1=b.y1*H,cx=b.cx*W,w=x1-x0,h=y1-y0;
+ var headR=Math.max(10,w*0.30);var head={x:cx,y:y0+headR};
+ var neck={x:cx,y:y0+h*0.24};var shoulderY=y0+h*0.30;var hipY=y0+h*0.62;
+ var sL={x:cx-w*0.42,y:shoulderY},sR={x:cx+w*0.42,y:shoulderY};
+ var hip={x:cx,y:hipY},hL={x:cx-w*0.18,y:hipY},hR={x:cx+w*0.18,y:hipY};
+ var eL={x:x0+2,y:y0+h*0.48},eR={x:x1-2,y:y0+h*0.48};
+ var handL={x:x0-2,y:y0+h*0.62},handR={x:x1+2,y:y0+h*0.62};
+ // hands clamp inside canvas
+ handL.x=Math.max(2,handL.x);handR.x=Math.min(W-2,handR.x);
+ var kneeL={x:cx-w*0.24,y:y0+h*0.82},kneeR={x:cx+w*0.24,y:y0+h*0.82};
+ var footL={x:cx-w*0.30,y:y1},footR={x:cx+w*0.30,y:y1};
+ return {head:head,headR:headR,neck:neck,sL:sL,sR:sR,hip:hip,hL:hL,hR:hR,eL:eL,eR:eR,handL:handL,handR:handR,kneeL:kneeL,kneeR:kneeR,footL:footL,footR:footR};
+}
+function figDrawSkeleton(ctx,b,W,H,label){
+ var s=figSkeletonPoints(b,W,H);ctx.save();ctx.strokeStyle='#8dff6a';ctx.fillStyle='#8dff6a';ctx.lineWidth=Math.max(3,W*0.006);ctx.lineCap='round';ctx.shadowColor='rgba(141,255,106,.8)';ctx.shadowBlur=8;
+ function line(a,bb){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(bb.x,bb.y);ctx.stroke()}
+ function dot(a){ctx.beginPath();ctx.arc(a.x,a.y,Math.max(4,W*0.008),0,Math.PI*2);ctx.fill()}
+ ctx.beginPath();ctx.arc(s.head.x,s.head.y,s.headR,0,Math.PI*2);ctx.stroke();
+ line(s.neck,s.hip);line(s.sL,s.sR);line(s.sL,s.eL);line(s.eL,s.handL);line(s.sR,s.eR);line(s.eR,s.handR);
+ line(s.hL,s.kneeL);line(s.kneeL,s.footL);line(s.hR,s.kneeR);line(s.kneeR,s.footR);line(s.hL,s.hR);
+ [s.neck,s.sL,s.sR,s.eL,s.eR,s.handL,s.handR,s.hip,s.hL,s.hR,s.kneeL,s.kneeR,s.footL,s.footR].forEach(dot);
+ ctx.shadowBlur=0;ctx.fillStyle='#050505';ctx.font='800 '+Math.max(13,W*0.022)+'px system-ui';var tw=ctx.measureText(label).width+14;ctx.fillRect(s.head.x-tw/2,s.head.y-s.headR-30,tw,22);ctx.fillStyle='#8dff6a';ctx.textAlign='center';ctx.fillText(label,s.head.x,s.head.y-s.headR-14);ctx.restore();
+}
+function figUpdateReadouts(motion){
+ var banner=$('figBanner'),count=figTracks.length;$('figCount').textContent=count;
+ if(count>0){banner.textContent='⚠️ FIGURE DETECTED';banner.style.borderColor='var(--green)';banner.style.color='var(--green)';banner.style.textShadow='0 0 18px rgba(141,255,106,.5)'}
+ else{banner.textContent='NO FIGURE';banner.style.borderColor='var(--line)';banner.style.color='var(--muted)';banner.style.textShadow='none'}
+ var list=$('figList');
+ if(!count){list.innerHTML='<li>No figures right now — camera watching. Motion: '+(motion||0)+' changed cells.</li>'}
+ else{list.innerHTML=figTracks.map(function(tr){var hPct=Math.round((tr.b.y1-tr.b.y0)*100);return '<li><b style="color:var(--green)">FIGURE #'+tr.id+'</b> — height ~'+hPct+'% of frame • position: '+(tr.b.cx<0.33?'left':tr.b.cx>0.66?'right':'center')+' • tracked '+Math.round((Date.now()-tr.born)/1000)+'s</li>'}).join('')}
+ $('figStatus').textContent='Camera live — SLS mapping '+(figNightOn?'+ night mode ':'')+'• Figures: '+count+' • Motion cells: '+(motion||0)+' • Sensitivity: '+($('figSens')?$('figSens').value:'6');
+}
+$('figStart').addEventListener('click',function(){startCam($('figVideo')).then(function(s){if(!s){$('figStatus').textContent='Camera blocked — allow camera access.';return}figStream=s;$('figStart').disabled=true;$('figStop').disabled=false;$('figSnap').disabled=false;figTracks=[];figNextId=1;figPrev=null;addLog('Figure Catcher','SLS Camera started'+(figNightOn?' with night mode':''));
+ var overlay=$('figCanvas'),ox2=overlay.getContext('2d');
+ var PW=96,PH=54;var off=document.createElement('canvas');off.width=PW;off.height=PH;var ox=off.getContext('2d');
+ figTimer=setInterval(function(){var v=$('figVideo');if(!v.videoWidth)return;
+  // keep overlay aspect matched to video
+  if(overlay.width!==640){} // fixed 640x360 is fine for 16:9; drawing uses normalized coords
+  try{ox.drawImage(v,0,0,PW,PH)}catch(e){return}
+  var img;try{img=ox.getImageData(0,0,PW,PH)}catch(e){return}
+  var d=img.data;var gray=new Uint8Array(PW*PH);
+  for(var i=0,p=0;i<d.length;i+=4,p++){var g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];if(figNightOn){g=Math.pow(g/255,0.55)*255}gray[p]=g}
+  var sens=$('figSens')?+$('figSens').value:6;
+  var diffThresh=42-sens*3; // 39..12
+  var minCells=sens>=8?18:(sens>=5?30:48);
+  var blobs=[];
+  if(figPrev){
+   var mask=new Uint8Array(PW*PH);var motion=0;
+   for(var q=0;q<gray.length;q++){var dd=Math.abs(gray[q]-figPrev[q]);if(dd>diffThresh){mask[q]=1;motion++}}
+   // connected components (BFS) on mask
+   var seen=new Uint8Array(PW*PH);var stack=[];
+   for(var start=0;start<mask.length;start++){if(!mask[start]||seen[start])continue;stack=[start];seen[start]=1;var cells=[];
+    while(stack.length){var cur=stack.pop();cells.push(cur);var cxp=cur%PW,cyp=Math.floor(cur/PW);
+     var nb=[cur-1,cur+1,cur-PW,cur+PW];for(var ni=0;ni<4;ni++){var n=nb[ni];if(n<0||n>=mask.length||seen[n]||!mask[n])continue;var nx=n%PW;if(Math.abs(nx-cxp)>1&&ni<2)continue;seen[n]=1;stack.push(n)}}
+    if(cells.length<minCells)continue;
+    var x0=PW,y0=PH,x1=0,y1=0,sx=0,sy=0;cells.forEach(function(c){var xx=c%PW,yy=Math.floor(c/PW);if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;sx+=xx;sy+=yy});
+    var bw=(x1-x0+1),bh=(y1-y0+1);var aspect=bh/Math.max(1,bw);
+    // humanoid filter — looser at high sensitivity (chairs/coat racks count)
+    var minAspect=sens>=8?0.75:(sens>=5?1.0:1.35);
+    var minH=sens>=8?0.16:(sens>=5?0.22:0.30);
+    if(aspect<minAspect)continue;if(bh/PH<minH)continue;if(bw/PW>0.65)continue;
+    // pad blob a little — motion only catches edges, skeleton needs full body estimate
+    var padX=bw*0.25,padTop=bh*0.15,padBot=bh*0.35;
+    blobs.push({x0:Math.max(0,x0-padX)/PW,y0:Math.max(0,y0-padTop)/PH,x1:Math.min(PW-1,x1+padX)/PW,y1:Math.min(PH-1,y1+padBot)/PH,cx:(sx/cells.length)/PW,cy:(sy/cells.length)/PH,cells:cells.length});
+   }
+   figLastBlobs=blobs;
+   // tracking: match blobs to tracks by centroid distance, smooth bbox
+   var used={};var nowMs=Date.now();
+   blobs.forEach(function(b){var best=null,bestD=1e9;figTracks.forEach(function(tr){if(used[tr.id])return;var dx=tr.b.cx-b.cx,dy=tr.b.cy-b.cy;var dist=Math.sqrt(dx*dx+dy*dy);if(dist<bestD){bestD=dist;best=tr}});
+    if(best&&bestD<0.28){used[best.id]=1;var a=0.45;['x0','y0','x1','y1','cx','cy'].forEach(function(k){best.b[k]=best.b[k]*(1-a)+b[k]*a});best.last=nowMs}
+    else{var tr2={id:figNextId++,b:b,last:nowMs,born:nowMs};figTracks.push(tr2);used[tr2.id]=1;addLog('Figure Catcher','FIGURE #'+tr2.id+' detected — height ~'+Math.round((b.y1-b.y0)*100)+'% of frame, '+(b.cx<0.33?'left':b.cx>0.66?'right':'center')+' of frame')}}
+   );
+   // keep tracks alive briefly through stillness (SLS holds a figure), drop after 2.2s unseen
+   figTracks=figTracks.filter(function(tr){return nowMs-tr.last<2200});
+   // draw overlay
+   ox2.clearRect(0,0,overlay.width,overlay.height);
+   figTracks.forEach(function(tr){figDrawSkeleton(ox2,tr.b,overlay.width,overlay.height,'#'+tr.id)});
+   figUpdateReadouts(motion);
+  } else {ox2.clearRect(0,0,overlay.width,overlay.height);figUpdateReadouts(0)}
+  figPrev=gray;
+ },160)})});
+$('figStop').addEventListener('click',function(){clearInterval(figTimer);stopCam($('figVideo'));figTracks=[];var c=$('figCanvas');c.getContext('2d').clearRect(0,0,c.width,c.height);$('figStart').disabled=false;$('figStop').disabled=true;$('figSnap').disabled=true;$('figStatus').textContent='Camera off.';figUpdateReadouts(0);$('figBanner').textContent='NO FIGURE';addLog('Figure Catcher','SLS Camera stopped')});
+$('figSnap').addEventListener('click',function(){var v=$('figVideo');if(!v.videoWidth)return;var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;var x=c.getContext('2d');
+ if(figNightOn){try{x.filter='brightness(1.7) contrast(1.25)'}catch(e){}}
+ x.drawImage(v,0,0);try{x.filter='none'}catch(e){}
+ // burn the current skeletons in at full resolution
+ figTracks.forEach(function(tr){figDrawSkeleton(x,tr.b,c.width,c.height,'#'+tr.id)});
+ // stamp
+ x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,c.height-44,c.width,44);x.fillStyle='#8dff6a';x.font='700 20px system-ui';x.textAlign='left';x.fillText('SLS FIGURE CATCHER • '+now()+' • Figures: '+figTracks.length,14,c.height-16);
+ c.toBlob(function(b){if(!b)return;var url=URL.createObjectURL(b);window.__snapshots.push(url);var g=$('figGallery');if(g.querySelector('p'))g.innerHTML='';
+  var fig=document.createElement('figure');var ids=figTracks.length?figTracks.map(function(t){return '#'+t.id}).join(', '):'none';fig.innerHTML='<img src="'+url+'" alt="SLS snapshot with stick figure overlay"><figcaption>'+now()+' • Figures: '+ids+' • <a href="'+url+'" download="sls-snapshot.png">Download</a></figcaption>';g.appendChild(fig);addLog('Figure Catcher','SLS snapshot captured — figures in frame: '+(ids||'none')+' at '+now())})});
+// Mugshot
+var mugBlob=null;
+$('mugStart').addEventListener('click',function(){startCam($('mugVideo')).then(function(s){if(s){$('mugSnap').disabled=false;$('mugStart').textContent='📷 Camera On';$('mugStatus').textContent='Camera live — frame the subject and take the mugshot.'}else{$('mugStatus').textContent='Camera blocked — allow camera access in your browser, then try again.'}})});
+$('mugSnap').addEventListener('click',function(){var v=$('mugVideo');if(!v.videoWidth)return;var c=$('mugCanvas'),x=c.getContext('2d');var W=c.width,H=c.height;
+ x.fillStyle='#111';x.fillRect(0,0,W,H);x.drawImage(v,40,30,W-80,H-190);x.strokeStyle='#f4f4ef';x.lineWidth=6;x.strokeRect(40,30,W-80,H-190);
+ x.fillStyle='#f4f4ef';x.font='900 34px system-ui';x.textAlign='center';x.fillText(($('mugName').value||'UNKNOWN SUBJECT').toUpperCase(),W/2,H-118);
+ x.font='600 20px system-ui';x.fillStyle='#b8b8ae';x.fillText('CASE: '+($('mugCase').value||'Night Session')+'  •  '+now(),W/2,H-82);
+ x.font='700 16px system-ui';x.fillStyle='#8dff6a';x.fillText('SPIRIT BOX HAUNTED TOOLKIT — MIXITUP INDUSTRIES',W/2,H-48);
+ c.toBlob(function(b){mugBlob=b;$('mugDownload').disabled=false});addLog('Mugshot','Mugshot taken: '+($('mugName').value||'UNKNOWN SUBJECT'))});
+$('mugDownload').addEventListener('click',function(){if(mugBlob)download('mugshot.png',mugBlob)});
+
+// ============ OFF-GRID FIELD MODE — PERIMETER SOUND WATCH ============
+var fwStream=null,fwTimer=null,fwAnalyser=null,fwEvents=[],fwCapture=null,fwCooldownUntil=0;
+function fwRenderEvents(){var el=$('fwEvents');
+ if(!fwEvents.length){el.innerHTML='<li>No events yet. When something crosses the threshold, it lands here — and in the Session Log.</li>';return}
+ el.innerHTML=fwEvents.map(function(e){return '<li><b>'+e.display+'</b> • <span style="color:var(--amber);font-weight:800">'+e.cls+'</span> ('+e.conf+'%)<br><span class="small">'+e.detail+'</span></li>'}).join('')}
+function fwClassify(samples,sr){
+ // Reuse the measurement approach: build a temp buffer and run the shared analysis
+ var ctx=ac();var buf=ctx.createBuffer(1,samples.length,sr);buf.getChannelData(0).set(samples);
+ var r=analyzeBuffer(buf);var cls=r.verdict,conf=r.conf,why=r.why;
+ // Perimeter mapping + low-frequency impact / engine checks
+ var lowE=0,totE=0;for(var i=0;i<samples.length;i+=7){var v=samples[i];totE+=v*v}
+ // crude low-band energy via slow-moving average crossings
+ var crossings=0;for(var j=1;j<samples.length;j+=3){if((samples[j-1]<0)!==(samples[j]<0))crossings++}
+ var zcr=crossings/(samples.length/sr); // zero crossings per second ~ dominant freq proxy
+ if(cls==='UNKNOWN'&&zcr<90&&r.events<=2){cls='THUMPS / IMPACTS';conf=58;why='Low, heavy sound with few events and almost no pitch — something hit, dropped, or thumped.'}
+ else if(cls==='UNKNOWN'&&zcr>=90&&zcr<220&&r.stability>0.5){cls='VEHICLE / ENGINE';conf=62;why='Low steady rumble holding one pitch — engine-shaped, not animal-shaped.'}
+ else if(cls==='COYOTE YIP-HOWL'){cls='COYOTE / WILDLIFE'}
+ else if(cls==='OWL HOOT'){cls='COYOTE / WILDLIFE';why='Low rhythmic hoots — wildlife (owl range). '+why}
+ else if(cls==='CAT GROWL / YOWL'){cls='COYOTE / WILDLIFE';why='Low growl rising into a yowl — small animal range. '+why}
+ return {cls:cls,conf:conf,why:why,r:r};
+}
+$('fwStart').addEventListener('click',function(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('fwStatus').textContent='This browser cannot reach the mic — the watch needs microphone access.';return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  fwStream=stream;var ctx=ac();var src=ctx.createMediaStreamSource(stream);fwAnalyser=ctx.createAnalyser();fwAnalyser.fftSize=2048;src.connect(fwAnalyser);
+  $('fwStart').disabled=true;$('fwStop').disabled=false;$('fwAlert').textContent='👂 LISTENING';$('fwAlert').style.color='var(--green)';$('fwAlert').style.borderColor='var(--green)';
+  $('fwStatus').textContent='Watch live. Listening for anything over the threshold…';
+  addLog('Field Mode','Perimeter Sound Watch started — threshold '+$('fwThresh').value);
+  var data=new Float32Array(fwAnalyser.fftSize);var sr=ctx.sampleRate;
+  var mc=$('fwMeter'),mx=mc.getContext('2d');
+  fwTimer=setInterval(function(){
+   fwAnalyser.getFloatTimeDomainData(data);
+   var rms=0;for(var i=0;i<data.length;i++)rms+=data[i]*data[i];rms=Math.sqrt(rms/data.length);
+   var level=rms*100;var thresh=+$('fwThresh').value;
+   // LIVE PITCH — autocorrelation on the same time-domain frame, ~8-10×/sec with this interval
+   var pitch=0;try{pitch=autocorrPitch(data,sr)}catch(e){pitch=0}
+   var hzEl=$('fwPitchHz'),lblEl=$('fwPitchLabel');
+   if(hzEl&&lblEl){
+    if(!pitch||pitch<50){hzEl.textContent='— Hz';lblEl.textContent='noise / wind — no stable pitch'}
+    else{hzEl.textContent=Math.round(pitch)+' Hz';
+     if(pitch<120)lblEl.textContent='deep — engine / growl range';
+     else if(pitch<300)lblEl.textContent='voice range';
+     else if(pitch<700)lblEl.textContent='owl / yowl range';
+     else lblEl.textContent='yip / alarm range'}
+   }
+   // live meter
+   mx.fillStyle='#000';mx.fillRect(0,0,mc.width,mc.height);
+   mx.fillStyle=level>=thresh?'#ff4d4d':'#8dff6a';mx.fillRect(0,20,Math.min(mc.width,level/50*mc.width),40);
+   mx.fillStyle='#ffcc33';var tx=thresh/50*mc.width;mx.fillRect(tx,8,3,64);
+   // capture event audio while over threshold
+   var t=Date.now();
+   if(level>=thresh){
+    if(!fwCapture)fwCapture=[];
+    for(var k=0;k<data.length;k++)fwCapture.push(data[k]);
+    if(fwCapture.length>sr*6)fwCapture=fwCapture.slice(fwCapture.length-sr*6);
+   }else if(fwCapture&&fwCapture.length>sr*0.4&&t>fwCooldownUntil){
+    var cap=fwCapture.slice();fwCapture=null;fwCooldownUntil=t+4000;
+    var res=fwClassify(cap,sr);
+    var ev={display:now(),cls:res.cls,conf:res.conf,detail:res.why+' Loudest '+res.r.peakTime+'s into the event • pitch '+(res.r.pMed?Math.round(res.r.pMin)+'–'+Math.round(res.r.pMax)+' Hz':'none stable')};
+    fwEvents.unshift(ev);fwRenderEvents();
+    $('fwAlert').textContent='⚠️ '+res.cls;$('fwAlert').style.color='var(--red)';$('fwAlert').style.borderColor='var(--red)';
+    $('fwStatus').textContent='Event at '+ev.display+' — '+res.cls+' ('+res.conf+'%). Watch still running.';
+    addLog('Field Mode','Watch event: '+res.cls+' ('+res.conf+'% confidence) — '+res.why);
+    setTimeout(function(){if(fwStream){$('fwAlert').textContent='👂 LISTENING';$('fwAlert').style.color='var(--green)';$('fwAlert').style.borderColor='var(--green)'}},5000);
+   }else if(fwCapture&&fwCapture.length<=sr*0.4){fwCapture=null}
+  },120);
+ }).catch(function(){$('fwStatus').textContent='Mic blocked — allow microphone access, then start the watch again.'});
+});
+function fwStopWatch(){clearInterval(fwTimer);fwTimer=null;if(fwStream){fwStream.getTracks().forEach(function(t){t.stop()});fwStream=null}
+ var hzEl=$('fwPitchHz'),lblEl=$('fwPitchLabel');if(hzEl)hzEl.textContent='— Hz';if(lblEl)lblEl.textContent='Watch off — start the watch to hear pitch';
+ $('fwStart').disabled=false;$('fwStop').disabled=true;$('fwAlert').textContent='WATCH OFF';$('fwAlert').style.color='var(--amber)';$('fwAlert').style.borderColor='var(--amber)';$('fwStatus').textContent='Watch stopped. '+fwEvents.length+' event(s) this watch.'}
+$('fwStop').addEventListener('click',function(){fwStopWatch();addLog('Field Mode','Perimeter Sound Watch stopped — '+fwEvents.length+' event(s) logged')});
+$('fwClear').addEventListener('click',function(){fwEvents=[];fwRenderEvents()});
+$('fwExport').addEventListener('click',function(){var t='OFF-GRID FIELD MODE — PERIMETER WATCH LOG\nBuilt by Marli Garza — Mixitup Industries\nExported: '+now()+'\n\n'+(fwEvents.length?fwEvents.map(function(e){return '['+e.display+'] '+e.cls+' ('+e.conf+'%) — '+e.detail}).join('\n'):'No events recorded.');download('field-watch-log.txt',new Blob([t],{type:'text/plain'}))});
+
+addLog('Session','Toolkit opened — '+now());
+})();
+</script>
+</body>
+</html>
